@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="轻行程旅游路线规划系统，帮助你整理景点、预算和出游安排。">
+  <title>{% block title %}轻行程{% endblock %} · 旅游路线规划</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">行</span><span>轻行程<small>TRIP PLANNER</small></span></a>
+    <nav><a href="{{ url_for('index') }}">概览</a><a href="{{ url_for('attractions') }}">景点库</a><a href="{{ url_for('plans') }}">我的行程</a><a href="{{ url_for('analytics') }}">数据分析</a></nav>
+    <a class="button button-primary nav-cta" href="{{ url_for('plan_new') }}">＋ 新建行程</a>
+  </header>
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-list">{% for category,message in messages %}<div class="flash flash-{{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer><span>轻行程 · 让每一次出发都清清楚楚</span><span>专业方向综合实践 · Flask + SQLite</span></footer>
+</body>
+</html>
